@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>NovaSkill — отчёт о работе отдела продаж</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/calculations.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body id="top">
+  <header class="wrap mast">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">NovaSkill</a>
+    <nav aria-label="Разделы отчёта">
+      <a href="#flow">Динамика</a><a href="#speed">Обработка</a><a href="#funnel">Воронка</a><a href="#calculator">Калькулятор</a><a href="#decision">Решение</a>
+    </nav>
+    <span class="date">Июнь — август 2026</span>
+  </header>
+  <noscript>Включите JavaScript для просмотра данных и работы с калькулятором.</noscript>
+  <main>
+    <section class="wrap intro" aria-labelledby="title">
+      <div class="cover">
+        <div class="lead">
+          <div class="eyebrow"><span>01</span> Отчёт по продажам</div>
+          <h1 id="title">Свой отдел продаж<br><em>для NovaSkill</em></h1>
+          <p>Рекомендуем начать с команды из <strong data-field="recommended"></strong> менеджеров. Передать ей горячие заявки и вечерний поток, а на дни запусков сохранить подрядчика.</p>
+          <a class="cta" href="#decision">Показать рекомендацию <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="art"><figcaption>Тёплые контакты в день</figcaption><div id="landscape"></div></figure>
+      </div>
+      <dl class="kpis" id="kpis"></dl>
+    </section>
+    <section class="wrap chapter" id="flow">
+      <div class="eyebrow"><span>02</span> Входящий поток</div>
+      <div class="heading"><h2>Динамика спроса</h2><div class="switch" id="period" role="group" aria-label="Месяц"></div></div>
+      <div class="split">
+        <figure class="plot">
+          <figcaption class="legend"><span>Тёплые контакты</span><span>Горячие заявки</span><small>В среднем за день</small></figcaption>
+          <div id="bars"></div>
+        </figure>
+        <div id="monthDetails" aria-live="polite"></div>
+      </div>
+      <div class="launch">
+        <div><h3>Два дня на пике</h3><p id="peaks"></p></div>
+        <div id="comparisons"></div>
+      </div>
+    </section>
+    <section class="wrap chapter" id="speed">
+      <div class="eyebrow"><span>03</span> Обработка обращений</div>
+      <h2>Когда клиенты ждут ответа</h2>
+      <div class="split operations">
+        <div>
+          <div class="distribution" id="distribution"></div>
+          <p id="automation"></p>
+        </div>
+        <dl id="response"></dl>
+      </div>
+      <h3>Как работает подрядчик</h3>
+      <dl class="staff" id="contractor"></dl>
+      <p class="insight" id="activity"></p>
+    </section>
+    <section class="wrap chapter" id="funnel">
+      <div class="eyebrow"><span>04</span> Воронка продаж</div>
+      <div class="heading"><h2>От диалога до оплаты</h2>
+        <div class="switch" id="cohort" role="group" aria-label="Тип обращения">
+          <button type="button" value="warm" aria-pressed="true">Тёплые контакты</button>
+          <button type="button" value="hot" aria-pressed="false">Горячие заявки</button>
+        </div>
+      </div>
+      <div class="split funnelBody" aria-live="polite">
+        <div id="stages"></div><div id="conversion"></div>
+      </div>
+      <p class="insight" id="cohortNote"></p>
+    </section>
+    <section class="dark" id="calculator">
+      <div class="wrap chapter">
+        <div class="eyebrow"><span>05</span> Расчёт ресурсов</div>
+        <div class="heading"><h2>Калькулятор штата</h2><button class="reset" type="reset" form="settings">Сбросить параметры <span aria-hidden="true">↺</span></button></div>
+        <div class="calculator">
+          <form id="settings">
+            <label for="scenario">Сценарий нагрузки</label>
+            <select id="scenario" name="scenario"></select>
+            <label for="managers">Менеджеров в смене <output for="managers"></output></label>
+            <input id="managers" name="managers" type="range" min="1" max="35" step="1">
+            <fieldset><legend>График работы</legend>
+              <label><input type="radio" name="schedule" value="5"><span>5/2</span></label>
+              <label><input type="radio" name="schedule" value="6"><span>6/1</span></label>
+            </fieldset>
+            <details><summary>Дополнительные параметры</summary>
+              <label for="hours">Полезных часов за смену <output for="hours"></output></label>
+              <input id="hours" name="hours" type="range" min="4" max="8" step="0.5">
+              <label for="reserve">Кадровый резерв <output for="reserve"></output></label>
+              <input id="reserve" name="reserve" type="range" min="0" max="30" step="1">
+            </details>
+          </form>
+          <div class="gauge">
+            <svg viewBox="0 0 240 240" aria-hidden="true">
+              <circle r="111" cx="120" cy="120" class="ticks" pathLength="120"/>
+              <circle r="96" cx="120" cy="120" class="track"/>
+              <circle r="96" cx="120" cy="120" id="arc" pathLength="100" transform="rotate(-90 120 120)"/>
+            </svg>
+            <div aria-live="polite"><small>Покрытие</small><strong id="percent"></strong><span id="status"></span></div>
+          </div>
+          <dl id="hoursSummary"></dl>
+        </div>
+        <p id="explanation" aria-live="polite"></p>
+        <div class="plan">
+          <div><h3>Постоянный штат</h3><p id="basis"></p></div>
+          <dl id="headcount"></dl>
+        </div>
+        <details class="method"><summary>Как устроен расчёт</summary>
+          <div id="methodText"></div>
+        </details>
+      </div>
+    </section>
+    <section class="wrap chapter" id="decision" tabindex="-1">
+      <div class="eyebrow"><span>06</span> Управленческое решение</div>
+      <h2>Начать с собственной команды</h2>
+      <div class="decision">
+        <div>
+          <div class="big"><span data-field="recommended"></span> <em>менеджеров</em></div>
+          <p id="decisionBasis"></p>
+          <a class="textLink" href="#calculator">Проверить расчёт ↑</a>
+        </div>
+        <ol>
+          <li><strong>Сформировать ядро отдела.</strong> Вывести собственных менеджеров на ежедневные смены.</li>
+          <li><strong>Усилить вечерние смены.</strong> С 18:30 до 22:30 в первую очередь обрабатывать горячие заявки.</li>
+          <li><strong>Оставить подрядчика на запусках.</strong> Заранее согласовать подмены на два пиковых дня.</li>
+          <li><strong>Сравнить команды на сопоставимых группах.</strong> Измерить время первого касания, долю полных оплат за 14 дней и стоимость продажи.</li>
+          <li><strong>Подвести итоги пилота.</strong> По результатам решить, какую часть работы оставить подрядчику.</li>
+        </ol>
+      </div>
+      <p class="insight">Чтобы оценить экономику полного перехода, нужны фонд оплаты труда, стоимость услуг подрядчика, средний чек и маржинальность.</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>NovaSkill · Учебные данные за июнь — август 2026</span><a href="#top">Наверх ↑</a></footer>
+</body>
+</html>
